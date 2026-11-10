@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Evidencias | Aplicaciones Web</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        construye: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                        },
+                        implementa: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#7c3aed',
+                            600: '#6d28d9',
+                            700: '#5b21b6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Modern Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.05);
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .dark .glass-panel {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-sans transition-colors duration-300 min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-slate-200 dark:border-slate-800 transition-colors shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Badge -->
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 via-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-md font-bold text-xl transform hover:rotate-6 transition">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-sky-600 via-indigo-600 to-purple-600 dark:from-sky-400 dark:via-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">
+                        Portafolio de Evidencias
+                    </h1>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium hidden sm:block">Módulos: Construye e Implementa Aplicaciones Web</p>
+                </div>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <nav class="hidden md:flex items-center space-x-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <a href="#construye-section" class="px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-laptop-code text-sky-500"></i> Construye
+                    </a>
+                    <a href="#implementa-section" class="px-3 py-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-server text-purple-500"></i> Implementa
+                    </a>
+                </nav>
+
+                <div class="h-5 w-px bg-slate-200 dark:bg-slate-700 hidden md:block"></div>
+
+                <!-- Add Practice Button -->
+                <button onclick="openModal('add-modal')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white shadow-md shadow-sky-500/20 transition active:scale-95">
+                    <i class="fa-solid fa-plus"></i>
+                    <span class="hidden sm:inline">Nueva Práctica</span>
+                </button>
+
+                <!-- Dark Mode Toggle Button -->
+                <button id="theme-toggle" onclick="toggleDarkMode()" aria-label="Cambiar tema" class="p-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition focus:outline-none">
+                    <i id="theme-toggle-dark-icon" class="fa-solid fa-moon text-base hidden"></i>
+                    <i id="theme-toggle-light-icon" class="fa-solid fa-sun text-base text-amber-400 hidden"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- Student Profile Card & Statistics Widget -->
+        <section class="relative overflow-hidden rounded-3xl bg-slate-900 text-white p-6 sm:p-8 shadow-2xl border border-slate-800">
+            <!-- Background Gradient Blobs -->
+            <div class="absolute -right-16 -bottom-16 w-80 h-80 bg-purple-600/25 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-16 -top-16 w-80 h-80 bg-sky-600/25 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row items-center lg:items-start justify-between gap-6">
+                <!-- Avatar and Profile Info -->
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+                    <div class="relative group cursor-pointer" onclick="openModal('edit-profile-modal')">
+                        <img id="student-avatar" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80" alt="Avatar del estudiante" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover ring-4 ring-sky-500/40 shadow-xl transition group-hover:scale-105">
+                        <div class="absolute inset-0 bg-slate-950/60 rounded-2xl opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-xs font-bold text-white gap-1.5 backdrop-blur-sm">
+                            <i class="fa-solid fa-camera"></i> Editar
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-semibold">
+                            <i class="fa-solid fa-graduation-cap"></i> <span id="student-career">Técnico en Programación</span>
+                        </div>
+                        <h2 id="student-name" class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                            Iribe Guerrero Leonardo
+                        </h2>
+                        <p id="student-bio" class="text-slate-300 text-xs sm:text-sm max-w-xl leading-relaxed">
+                            Desarrollador web en formación enfocado en maquetación frontend, programación cliente/servidor, gestión de bases de datos y despliegue cloud.
+                        </p>
+                        
+                        <!-- Metadata Badges -->
+                        <div class="pt-2 flex flex-wrap justify-center sm:justify-start gap-4 text-xs text-slate-300">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-building-columns text-sky-400"></i><span id="student-school">CBTis / CECyTE</span></span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-calendar-days text-indigo-400"></i><span id="student-period">Semestre 2026-A</span></span>
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-id-card text-purple-400"></i>Matrícula: <span id="student-id">202310892</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics & Overall Progress Widget -->
+                <div class="w-full lg:w-80 bg-white/5 border border-white/10 p-5 rounded-2xl backdrop-blur-md flex flex-col justify-between space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Avance General</span>
+                        <span id="stat-percentage" class="text-lg font-black text-sky-400">0%</span>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-800 rounded-full h-3 overflow-hidden p-0.5 border border-white/10">
+                        <div id="stat-progress-bar" class="bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-500 h-full rounded-full transition-all duration-700 ease-out w-0"></div>
+                    </div>
+
+                    <!-- Counters Grid -->
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+                        <div class="p-1.5">
+                            <span id="stat-total" class="block text-xl font-black text-white">0</span>
+                            <span class="text-[10px] uppercase font-bold text-slate-400">Total</span>
+                        </div>
+                        <div class="p-1.5 border-x border-white/10">
+                            <span id="stat-completed" class="block text-xl font-black text-emerald-400">0</span>
+                            <span class="text-[10px] uppercase font-bold text-emerald-400/90">Listas</span>
+                        </div>
+                        <div class="p-1.5">
+                            <span id="stat-pending" class="block text-xl font-black text-amber-400">0</span>
+                            <span class="text-[10px] uppercase font-bold text-amber-400/90">En Proceso</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Control Toolbar -->
+        <section class="bg-white dark:bg-slate-800/90 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-700/80 transition-colors">
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                
+                <!-- Search Box -->
+                <div class="relative w-full md:w-96">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="search-input" oninput="applyFilters()" placeholder="Buscar por título, tecnología o tema..." class="w-full pl-10 pr-4 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:text-slate-100 placeholder-slate-400">
+                </div>
+
+                <!-- Filters Group -->
+                <div class="flex flex-wrap items-center gap-2 w-full md:w-auto justify-between md:justify-end">
+                    
+                    <!-- Module Select Filter -->
+                    <select id="filter-module" onchange="applyFilters()" class="text-xs sm:text-sm font-medium rounded-xl px-3 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:text-slate-200 cursor-pointer">
+                        <option value="all">Todos los Módulos</option>
+                        <option value="construye">Construye Aplicaciones Web</option>
+                        <option value="implementa">Implementa Aplicaciones Web</option>
+                    </select>
+
+                    <!-- Status Select Filter -->
+                    <select id="filter-status" onchange="applyFilters()" class="text-xs sm:text-sm font-medium rounded-xl px-3 py-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500 dark:text-slate-200 cursor-pointer">
+                        <option value="all">Todos los Estados</option>
+                        <option value="completed">Completadas</option>
+                        <option value="in_progress">En Proceso</option>
+                    </select>
+
+                    <!-- Reset Filters Button -->
+                    <button onclick="resetFilters()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5" title="Restablecer filtros">
+                        <i class="fa-solid fa-rotate-left text-xs"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- No Results Fallback -->
+        <div id="no-results" class="hidden text-center py-16 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 space-y-3">
+            <div class="w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-400 flex items-center justify-center mx-auto text-2xl">
+                <i class="fa-solid fa-folder-open"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-700 dark:text-slate-300">No se encontraron prácticas</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto">No hay registros que coincidan con la búsqueda o el filtro seleccionado.</p>
+        </div>
+
+        <!-- ==========================================
+             BLOQUE 1: CONSTRUYE APLICACIONES WEB
+        =========================================== -->
+        <section id="construye-section" class="space-y-6 scroll-mt-24">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-12 h-12 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold text-xl ring-1 ring-sky-500/20">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                                Bloque 1: Construye Aplicaciones Web
+                            </h2>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Diseño de interfaz, maquetación semántica, lógica cliente/servidor y desarrollo frontend/backend.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-2">
+                    <span id="badge-count-construye" class="text-xs px-3 py-1 rounded-full bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 font-bold">
+                        0 Prácticas
+                    </span>
+                </div>
+            </div>
+
+            <!-- Cards Container: Construye -->
+            <div id="grid-construye" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- ==========================================
+             BLOQUE 2: IMPLEMENTA APLICACIONES WEB
+        =========================================== -->
+        <section id="implementa-section" class="space-y-6 scroll-mt-24 pt-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                    <span class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-xl ring-1 ring-purple-500/20">
+                        <i class="fa-solid fa-server"></i>
+                    </span>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                                Bloque 2: Implementa Aplicaciones Web
+                            </h2>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Administración de servidores, bases de datos, despliegue cloud, CI/CD, SSL y dominios DNS.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span id="badge-count-implementa" class="text-xs px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 font-bold">
+                        0 Prácticas
+                    </span>
+                </div>
+            </div>
+
+            <!-- Cards Container: Implementa -->
+            <div id="grid-implementa" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 mt-20 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-code-commit text-sky-500"></i>
+                <span>Portafolio Profesional de Evidencias Web &bull; Todos los derechos reservados</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1">
+                    <i class="fa-brands fa-github text-base"></i> GitHub
+                </a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1">
+                    <i class="fa-brands fa-linkedin text-base"></i> LinkedIn
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MODAL 1: PRACTICE DETAIL
+    =========================================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]">
+            <!-- Header -->
+            <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between bg-slate-50/50 dark:bg-slate-800/40">
+                <div>
+                    <span id="modal-module-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold mb-2"></span>
+                    <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white"></h3>
+                </div>
+                <button onclick="closeModal('detail-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-2 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <!-- Body Content -->
+            <div class="p-6 space-y-5 overflow-y-auto flex-grow text-xs sm:text-sm">
+                <!-- Cover Image -->
+                <div class="relative h-48 sm:h-56 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
+                    <img id="modal-image" src="" alt="Vista previa de la práctica" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-align-left text-sky-500"></i> Descripción General
+                    </h4>
+                    <p id="modal-description" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <!-- Objectives Achieved -->
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bullseye text-emerald-500"></i> Objetivos Alcanzados
+                    </h4>
+                    <ul id="modal-objectives" class="space-y-1.5 text-slate-600 dark:text-slate-300"></ul>
+                </div>
+
+                <!-- Evidences Delivered -->
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-folder-check text-indigo-500"></i> Evidencias Adjuntas
+                    </h4>
+                    <ul id="modal-evidences" class="space-y-1.5 text-slate-600 dark:text-slate-300"></ul>
+                </div>
+
+                <!-- Tech Stack Badges -->
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-layer-group text-purple-500"></i> Tecnologías Utilizadas
+                    </h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Metadata info -->
+                <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+                    <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-100 dark:border-slate-700">
+                        <span class="block text-slate-400 font-medium">Estado de la Entrega</span>
+                        <span id="modal-status" class="font-bold"></span>
+                    </div>
+                    <div class="bg-slate-50 dark:bg-slate-800 p-3 rounded-xl border border-slate-100 dark:border-slate-700">
+                        <span class="block text-slate-400 font-medium">Fecha de Registro</span>
+                        <span id="modal-date" class="font-bold text-slate-700 dark:text-slate-200"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="p-4 sm:p-6 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row gap-3 justify-end">
+                <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-github text-base"></i> Ver Código / GitHub
+                </a>
+                <a id="modal-demo-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-700 hover:to-indigo-700 text-white font-bold flex items-center justify-center gap-2 transition shadow-md">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Abrir Demo en Vivo
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 2: ADD NEW PRACTICE
+    =========================================== -->
+    <div id="add-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]">
+            <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-folder-plus text-sky-500"></i> Registrar Nueva Práctica
+                </h3>
+                <button onclick="closeModal('add-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1.5 rounded-xl">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="add-practice-form" onsubmit="handleNewPracticeSubmit(event)" class="p-6 space-y-4 overflow-y-auto flex-grow text-xs sm:text-sm">
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Título de la Práctica *</label>
+                    <input type="text" id="input-title" required placeholder="Ej. Integración de API RESTful con Async/Await" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-sky-500 dark:text-white">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Módulo *</label>
+                        <select id="input-module" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-sky-500 dark:text-white cursor-pointer">
+                            <option value="construye">Construye Aplicaciones Web</option>
+                            <option value="implementa">Implementa Aplicaciones Web</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Estado *</label>
+                        <select id="input-status" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-sky-500 dark:text-white cursor-pointer">
+                            <option value="completed">Completado</option>
+                            <option value="in_progress">En Proceso</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Descripción Breve *</label>
+                    <textarea id="input-desc" required rows="3" placeholder="Resumen detallado del proyecto y lo realizado..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-sky-500 dark:text-white"></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Objetivos Alcanzados (separados por coma)</label>
+                    <input type="text" id="input-objectives" placeholder="Crear UI semántica, Validar campos, Consumir API JSON" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-sky-500 dark:text-white">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Evidencias Adjuntas (separadas por coma)</label>
+                    <input type="text" id="input-evidences" placeholder="Código fuente en GitHub, Video demostrativo, Capturas" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-sky-500 dark:text-white">
+                </div>
+
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Tecnologías (separadas por coma)</label>
+                    <input type="text" id="input-tags" placeholder="HTML5, CSS3, JavaScript, PHP, MySQL" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-sky-500 dark:text-white">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">URL Demo / Proyecto</label>
+                        <input type="url" id="input-demo" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-sky-500 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">URL Repositorio GitHub</label>
+                        <input type="url" id="input-repo" placeholder="https://github.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-sky-500 dark:text-white">
+                    </div>
+                </div>
+
+                <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-slate-800">
+                    <button type="button" onclick="closeModal('add-modal')" class="px-4 py-2.5 rounded-xl font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-md">Guardar Práctica</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 3: EDIT PROFILE
+    =========================================== -->
+    <div id="edit-profile-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform scale-95 transition-transform duration-300">
+            <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/40">
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                    <i class="fa-solid fa-user-gear text-indigo-500"></i> Configurar Perfil de Estudiante
+                </h3>
+                <button onclick="closeModal('edit-profile-modal')" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="edit-profile-form" onsubmit="handleProfileSubmit(event)" class="p-6 space-y-4 text-xs sm:text-sm">
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Nombre Completo</label>
+                    <input type="text" id="prof-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Especialidad</label>
+                    <input type="text" id="prof-career" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Institución / Escuela</label>
+                    <input type="text" id="prof-school" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Semestre / Periodo</label>
+                        <input type="text" id="prof-period" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">Matrícula</label>
+                        <input type="text" id="prof-id" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px] mb-1">URL de Foto de Perfil</label>
+                    <input type="url" id="prof-avatar" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 dark:text-white">
+                </div>
+
+                <div class="pt-3 flex justify-end gap-2 border-t border-slate-100 dark:border-slate-800">
+                    <button type="button" onclick="closeModal('edit-profile-modal')" class="px-4 py-2.5 rounded-xl font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md">Guardar Datos</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIC & STATE MANAGEMENT
+    =========================================== -->
+    <script>
+        // Sample Preloaded Data for Practices
+        const defaultPractices = [
+            // BLOQUE 1: CONSTRUYE APLICACIONES WEB
+            {
+                id: 'c1',
+                title: 'Maquetación Semántica y Layout Responsivo con Grid & Flexbox',
+                module: 'construye',
+                status: 'completed',
+                description: 'Diseño e implementación de una estructura web adaptativa utilizando etiquetas semánticas HTML5 y layouts fluidos CSS3 para dispositivos móviles y computadoras.',
+                objectives: [
+                    'Implementar etiquetas semánticas (header, nav, section, article, footer)',
+                    'Construir un grid flexible adaptativo sin scroll horizontal',
+                    'Asegurar compatibilidad cross-browser y accesibilidad bÃ¡sica'
+                ],
+                evidences: [
+                    'Código fuente maquetado en GitHub',
+                    'Capturas de pantalla en móviles y desktop',
+                    'Validación HTML W3C sin errores'
+                ],
+                tags: ['HTML5', 'CSS Grid', 'Flexbox', 'Responsive UI'],
+                demoUrl: 'https://example.com/demo-maquetacion',
+                repoUrl: 'https://github.com/ejemplo/practica-maquetacion',
+                date: '12 Feb 2026',
+                image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=600'
+            },
+            {
+                id: 'c2',
+                title: 'Manipulación Avanzada del DOM y Eventos con JavaScript',
+                module: 'construye',
+                status: 'completed',
+                description: 'Construcción de componentes interactivos dynamic UI mediante manipulación directa de nodos del DOM, listeners de eventos y animaciones CSS.',
+                objectives: [
+                    'Capturar eventos de ratón, teclado y formularios',
+                    'Crear y eliminar elementos del DOM dinámicamente',
+                    'Gestionar estados de interfaz de usuario en tiempo real'
+                ],
+                evidences: [
+                    'Script modular en JavaScript ES6+',
+                    'Demostración interactiva en navegador',
+                    'Pruebas de interacción comprobadas'
+                ],
+                tags: ['JavaScript', 'DOM ES6', 'Event Listener', 'UX/UI'],
+                demoUrl: 'https://example.com/demo-dom',
+                repoUrl: 'https://github.com/ejemplo/practica-dom',
+                date: '24 Feb 2026',
+                image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600'
+            },
+            {
+                id: 'c3',
+                title: 'Consumo e Integración de API RESTful Asíncrona (Async/Await)',
+                module: 'construye',
+                status: 'completed',
+                description: 'Desarrollo de un catálogo interactivo que solicita y renderiza datos asíncronos desde una API JSON externa con Fetch y control de excepciones.',
+                objectives: [
+                    'Consumir endpoints RESTful usando Fetch API y Promises',
+                    'Implementar estados de carga (skeletons) y retroalimentación de error',
+                    'Parsear y renderizar conjuntos de datos JSON dinámicos'
+                ],
+                evidences: [
+                    'Integración completa con API pública',
+                    'Manejo de errores try/catch en consola y UI',
+                    'Documentación de llamadas HTTP'
+                ],
+                tags: ['Fetch API', 'Async/Await', 'JSON', 'REST API'],
+                demoUrl: 'https://example.com/demo-api',
+                repoUrl: 'https://github.com/ejemplo/practica-api',
+                date: '05 Mar 2026',
+                image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600'
+            },
+            {
+                id: 'c4',
+                title: 'Validación de Formularios e Interfaz de Usuario Interactiva',
+                module: 'construye',
+                status: 'completed',
+                description: 'Construcción de un módulo de formularios complejos con validación en tiempo real por expresiones regulares (Regex) e indicaciones visuales.',
+                objectives: [
+                    'Validar formatos de correo, contraseñas y campos requeridos',
+                    'Prevenir envíos inválidos (preventDefault)',
+                    'Mostrar mensajes de alerta y confirmación personalizados'
+                ],
+                evidences: [
+                    'Formulario funcional validado',
+                    'Lógica de Regex documentada',
+                    'Reporte de pruebas de entrada'
+                ],
+                tags: ['Form Controls', 'Regex', 'JavaScript', 'Validation'],
+                demoUrl: 'https://example.com/demo-formulario',
+                repoUrl: 'https://github.com/ejemplo/practica-formulario',
+                date: '18 Mar 2026',
+                image: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&q=80&w=600'
+            },
+            {
+                id: 'c5',
+                title: 'Aplicación Web SPA con Estado Local Persistente',
+                module: 'construye',
+                status: 'in_progress',
+                description: 'Desarrollo de una Single Page Application (SPA) para administración de tareas y proyectos utilizando LocalStorage para la persistencia.',
+                objectives: [
+                    'Diseñar arquitectura cliente SPA modular',
+                    'Almacenar y recuperar estructuras JSON en LocalStorage',
+                    'Implementar operaciones CRUD (Crear, Leer, Actualizar, Borrar)'
+                ],
+                evidences: [
+                    'Avance del código de la SPA',
+                    'Esquema de estado guardado en navegador'
+                ],
+                tags: ['SPA', 'LocalStorage', 'CRUD', 'TailwindCSS'],
+                demoUrl: 'https://example.com/demo-spa',
+                repoUrl: 'https://github.com/ejemplo/practica-spa',
+                date: 'En Desarrollo',
+                image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=600'
+            },
+
+            // BLOQUE 2: IMPLEMENTA APLICACIONES WEB
+            {
+                id: 'i1',
+                title: 'Configuración y Administración de Servidores Web Apache/Nginx',
+                module: 'implementa',
+                status: 'completed',
+                description: 'Instalación, configuración y puesta a punto de entorno de servidor web local y remoto para el procesamiento de módulos HTTP y motores PHP.',
+                objectives: [
+                    'Configurar Virtual Hosts en servidor Apache/Nginx',
+                    'Ajustar directivas de seguridad y permisos de archivos .htaccess',
+                    'Verificar tiempos de respuesta HTTP y rutas de recursos'
+                ],
+                evidences: [
+                    'Archivo httpd.conf / default.conf configurado',
+                    'Prueba de respuesta de servidor mediante Curl',
+                    'Captura de pantalla de dashboard del servidor'
+                ],
+                tags: ['Apache', 'Nginx', 'VirtualHost', 'PHP Server'],
+                demoUrl: 'https://example.com/demo-servidor',
+                repoUrl: 'https://github.com/ejemplo/implementa-servidor',
+                date: '16 Feb 2026',
+                image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=600'
+            },
+            {
+                id: 'i2',
+                title: 'Conexión y Gestión de Bases de Datos Relacionales (MySQL/Supabase)',
+                module: 'implementa',
+                status: 'completed',
+                description: 'Modelado relacional de datos, creación de tablas mediante scripts DDL y conexión segura cliente-servidor con motor MySQL y Supabase Cloud.',
+                objectives: [
+                    'Diseñar diagrama Entidad-Relación normalizado (3FN)',
+                    'Establecer conexiones PDO / Client SDK seguras',
+                    'Ejecutar consultas de inserción y selección multitabla'
+                ],
+                evidences: [
+                    'Diagrama de Base de Datos relacional',
+                    'Script SQL ejecutable .sql',
+                    'Panel de control Supabase/MySQL configurado'
+                ],
+                tags: ['MySQL', 'PostgreSQL', 'Supabase', 'SQL DDL'],
+                demoUrl: 'https://example.com/demo-bd',
+                repoUrl: 'https://github.com/ejemplo/implementa-bd',
+                date: '28 Feb 2026',
+                image: 'https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&q=80&w=600'
+            },
+            {
+                id: 'i3',
+                title: 'Despliegue Continuo (CI/CD) en Plataformas Cloud (Vercel / Netlify)',
+                module: 'implementa',
+                status: 'completed',
+                description: 'Automatización del flujo de entrega continua mediante vinculación de repositorios Git a servidores de producción cloud en Vercel/Netlify.',
+                objectives: [
+                    'Configurar webhooks y triggers de compilación automática',
+                    'Administrar variables de entorno (.env) en producción',
+                    'Supervisar logs de auditoría y versiones de despliegue'
+                ],
+                evidences: [
+                    'URL de producción publicada activa',
+                    'Historial de deploys automáticos en Vercel',
+                    'Fichero de configuración vercel.json'
+                ],
+                tags: ['Vercel', 'Netlify', 'Git Deployment', 'Cloud'],
+                demoUrl: 'https://example.com/demo-despliegue',
+                repoUrl: 'https://github.com/ejemplo/implementa-despliegue',
+                date: '10 Mar 2026',
+                image: 'https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&q=80&w=600'
+            },
+            {
+                id: 'i4',
+                title: 'Automatización de Pipelines con GitHub Actions',
+                module: 'implementa',
+                status: 'completed',
+                description: 'Creación de workflows en YAML para pruebas automatizadas de código y linting previo al despliegue en la rama principal.',
+                objectives: [
+                    'Escribir workflows personalizados en formato YAML',
+                    'Ejecutar suites de pruebas y chequeo de sintaxis automáticos',
+                    'Notificar estados de compilación exitosos o fallidos'
+                ],
+                evidences: [
+                    'Archivo .github/workflows/deploy.yml',
+                    'Log de ejecuciones de GitHub Actions',
+                    'Badge de estado de build'
+                ],
+                tags: ['GitHub Actions', 'CI/CD', 'YAML', 'DevOps'],
+                demoUrl: 'https://example.com/demo-cicd',
+                repoUrl: 'https://github.com/ejemplo/implementa-cicd',
+                date: '22 Mar 2026',
+                image: 'https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&q=80&w=600'
+            },
+            {
+                id: 'i5',
+                title: 'Seguridad Web, Certificados SSL/TLS y Configuración DNS',
+                module: 'implementa',
+                status: 'in_progress',
+                description: 'Configuración de registros DNS (A, CNAME), emisión de certificados SSL gratuitos con Let’s Encrypt y protección con cabeceras de seguridad.',
+                objectives: [
+                    'Vincular un dominio personalizado mediante registros DNS',
+                    'Forzar redirecciones de HTTP a HTTPS seguro',
+                    'Proteger la aplicación contra ataques de tipo XSS y CORS'
+                ],
+                evidences: [
+                    'Panel DNS configurado',
+                    'Certificado SSL/TLS emitido y verificado'
+                ],
+                tags: ['SSL/TLS', 'HTTPS', 'DNS', 'Security Headers'],
+                demoUrl: 'https://example.com/demo-seguridad',
+                repoUrl: 'https://github.com/ejemplo/implementa-seguridad',
+                date: 'En Desarrollo',
+                image: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=600'
+            }
+        ];
+
+        // Application State
+        let practices = [];
+        let profile = {
+            name: "Juan Carlos Pérez Martínez",
+            career: "Técnico en Programación",
+            school: "CBTis / CECyTE",
+            period: "Semestre 2026-A",
+            id: "202310892",
+            avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300",
+            bio: "Desarrollador web en formación enfocado en maquetación frontend, programación cliente/servidor, gestión de bases de datos y despliegue cloud."
+        };
+
+        // Application Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            initTheme();
+            renderProfile();
+            renderPractices();
+            updateStats();
+        });
+
+        // Load persisted state from LocalStorage
+        function loadState() {
+            const savedPractices = localStorage.getItem('portfolio_v2_practices');
+            if (savedPractices) {
+                try {
+                    practices = JSON.parse(savedPractices);
+                } catch(e) {
+                    practices = [...defaultPractices];
+                }
+            } else {
+                practices = [...defaultPractices];
+            }
+
+            const savedProfile = localStorage.getItem('portfolio_v2_profile');
+            if (savedProfile) {
+                try {
+                    profile = JSON.parse(savedProfile);
+                } catch(e) {}
+            }
+        }
+
+        // Save state to LocalStorage
+        function saveState() {
+            localStorage.setItem('portfolio_v2_practices', JSON.stringify(practices));
+            localStorage.setItem('portfolio_v2_profile', JSON.stringify(profile));
+        }
+
+        // Dark/Light Theme Control
+        function initTheme() {
+            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-toggle-light-icon').classList.remove('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-toggle-dark-icon').classList.remove('hidden');
+            }
+        }
+
+        function toggleDarkMode() {
+            const darkIcon = document.getElementById('theme-toggle-dark-icon');
+            const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+                darkIcon.classList.remove('hidden');
+                lightIcon.classList.add('hidden');
+                showToast("Modo Claro activado", "info");
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+                lightIcon.classList.remove('hidden');
+                darkIcon.classList.add('hidden');
+                showToast("Modo Oscuro activado", "info");
+            }
+        }
+
+        // Profile Display & Form Sync
+        function renderProfile() {
+            document.getElementById('student-name').textContent = profile.name;
+            document.getElementById('student-career').textContent = profile.career;
+            document.getElementById('student-school').textContent = profile.school;
+            document.getElementById('student-period').textContent = profile.period;
+            document.getElementById('student-id').textContent = profile.id;
+            document.getElementById('student-bio').textContent = profile.bio;
+            document.getElementById('student-avatar').src = profile.avatar;
+
+            // Sync with profile form inputs
+            document.getElementById('prof-name').value = profile.name;
+            document.getElementById('prof-career').value = profile.career;
+            document.getElementById('prof-school').value = profile.school;
+            document.getElementById('prof-period').value = profile.period;
+            document.getElementById('prof-id').value = profile.id;
+            document.getElementById('prof-avatar').value = profile.avatar;
+        }
+
+        function handleProfileSubmit(e) {
+            e.preventDefault();
+            profile = {
+                name: document.getElementById('prof-name').value.trim(),
+                career: document.getElementById('prof-career').value.trim(),
+                school: document.getElementById('prof-school').value.trim(),
+                period: document.getElementById('prof-period').value.trim(),
+                id: document.getElementById('prof-id').value.trim(),
+                avatar: document.getElementById('prof-avatar').value.trim(),
+                bio: profile.bio
+            };
+            saveState();
+            renderProfile();
+            closeModal('edit-profile-modal');
+            showToast("Perfil actualizado correctamente", "success");
+        }
+
+        // Calculate and Update Statistics & Progress Bar
+        function updateStats() {
+            const total = practices.length;
+            const completed = practices.filter(p => p.status === 'completed').length;
+            const pending = practices.filter(p => p.status === 'in_progress').length;
+            const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-completed').textContent = completed;
+            document.getElementById('stat-pending').textContent = pending;
+            document.getElementById('stat-percentage').textContent = `${percentage}%`;
+            
+            // Animate progress bar width
+            const progressBar = document.getElementById('stat-progress-bar');
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        // Render Practice Cards with Filtering
+        function renderPractices() {
+            const gridConstruye = document.getElementById('grid-construye');
+            const gridImplementa = document.getElementById('grid-implementa');
+            const searchVal = document.getElementById('search-input').value.toLowerCase().trim();
+            const moduleVal = document.getElementById('filter-module').value;
+            const statusVal = document.getElementById('filter-status').value;
+
+            gridConstruye.innerHTML = '';
+            gridImplementa.innerHTML = '';
+
+            let countConstruye = 0;
+            let countImplementa = 0;
+            let totalMatches = 0;
+
+            practices.forEach(p => {
+                const matchesSearch = p.title.toLowerCase().includes(searchVal) || 
+                                      p.description.toLowerCase().includes(searchVal) || 
+                                      p.tags.some(t => t.toLowerCase().includes(searchVal));
+                
+                const matchesModule = (moduleVal === 'all') || (p.module === moduleVal);
+                const matchesStatus = (statusVal === 'all') || (p.status === statusVal);
+
+                if (matchesSearch && matchesModule && matchesStatus) {
+                    totalMatches++;
+                    const cardHTML = generateCardMarkup(p);
+                    if (p.module === 'construye') {
+                        gridConstruye.insertAdjacentHTML('beforeend', cardHTML);
+                        countConstruye++;
+                    } else if (p.module === 'implementa') {
+                        gridImplementa.insertAdjacentHTML('beforeend', cardHTML);
+                        countImplementa++;
+                    }
+                }
+            });
+
+            // Update badge indicators
+            document.getElementById('badge-count-construye').textContent = `${countConstruye} Práctica${countConstruye !== 1 ? 's' : ''}`;
+            document.getElementById('badge-count-implementa').textContent = `${countImplementa} Práctica${countImplementa !== 1 ? 's' : ''}`;
+
+            // Handle Section display toggles
+            const secConstruye = document.getElementById('construye-section');
+            const secImplementa = document.getElementById('implementa-section');
+            const noResults = document.getElementById('no-results');
+
+            if (moduleVal === 'construye') {
+                secConstruye.classList.remove('hidden');
+                secImplementa.classList.add('hidden');
+            } else if (moduleVal === 'implementa') {
+                secConstruye.classList.add('hidden');
+                secImplementa.classList.remove('hidden');
+            } else {
+                secConstruye.classList.remove('hidden');
+                secImplementa.classList.remove('hidden');
+            }
+
+            if (totalMatches === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+            }
+        }
+
+        // Generate Card HTML Template
+        function generateCardMarkup(p) {
+            const isCompleted = p.status === 'completed';
+            const statusBadge = isCompleted 
+                ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 backdrop-blur-md">
+                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Completado
+                   </span>`
+                : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 backdrop-blur-md">
+                     <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> En Proceso
+                   </span>`;
+
+            const moduleBadgeClass = p.module === 'construye'
+                ? 'bg-sky-50 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 border-sky-200 dark:border-sky-800'
+                : 'bg-purple-50 dark:bg-purple-900/40 text-purple-600 dark:text-purple-300 border-purple-200 dark:border-purple-800';
+
+            const moduleLabel = p.module === 'construye' ? 'Construye' : 'Implementa';
+
+            const tagsHTML = p.tags.map(t => 
+                `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80">${t}</span>`
+            ).join('');
+
+            return `
+            <article class="group relative bg-white dark:bg-slate-800/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 dark:border-slate-700/80 flex flex-col hover:-translate-y-1">
+                <!-- Cover Image -->
+                <div class="relative h-44 overflow-hidden bg-slate-900">
+                    <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-90 group-hover:opacity-100" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=600'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
+                    
+                    <!-- Top Overlay Badges -->
+                    <div class="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg border ${moduleBadgeClass} backdrop-blur-md shadow-sm">
+                            ${moduleLabel}
+                        </span>
+                        <div class="pointer-events-auto">
+                            ${statusBadge}
+                        </div>
+                    </div>
+
+                    <!-- Action Delete Button -->
+                    <button onclick="deletePractice('${p.id}')" class="absolute bottom-3 right-3 w-8 h-8 rounded-lg bg-red-600/90 hover:bg-red-600 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow-lg" title="Eliminar práctica">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Content Area -->
+                <div class="p-5 flex-grow flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <h3 class="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-sky-500 dark:group-hover:text-sky-400 transition line-clamp-2">
+                            ${p.title}
+                        </h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-2">
+                            ${p.description}
+                        </p>
+                    </div>
+
+                    <!-- Tech Badges -->
+                    <div class="flex flex-wrap gap-1">
+                        ${tagsHTML}
+                    </div>
+
+                    <!-- Bottom Bar Buttons -->
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between gap-2">
+                        <button onclick="openDetailModal('${p.id}')" class="text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-sky-600 dark:hover:text-sky-400 flex items-center gap-1 transition">
+                            <i class="fa-regular fa-eye"></i> Detalle
+                        </button>
+                        
+                        <div class="flex items-center gap-2">
+                            <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700 transition" title="Ver Código en GitHub">
+                                <i class="fa-brands fa-github text-sm"></i>
+                            </a>
+                            <a href="${p.demoUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-sky-600 hover:bg-sky-700 dark:hover:bg-sky-500 text-white text-xs font-bold transition shadow-sm flex items-center gap-1">
+                                Demo <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            `;
+        }
+
+        // Filter Actions
+        function applyFilters() {
+            renderPractices();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('filter-module').value = 'all';
+            document.getElementById('filter-status').value = 'all';
+            renderPractices();
+            showToast("Filtros restablecidos", "info");
+        }
+
+        // Open Detail Modal
+        function openDetailModal(id) {
+            const p = practices.find(item => item.id === id);
+            if (!p) return;
+
+            const modalModuleBadge = document.getElementById('modal-module-badge');
+            if (p.module === 'construye') {
+                modalModuleBadge.textContent = 'Módulo: Construye Aplicaciones Web';
+                modalModuleBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold mb-2 bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300';
+            } else {
+                modalModuleBadge.textContent = 'Módulo: Implementa Aplicaciones Web';
+                modalModuleBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-extrabold mb-2 bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300';
+            }
+
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-description').textContent = p.description;
+            document.getElementById('modal-image').src = p.image;
+
+            const modalStatus = document.getElementById('modal-status');
+            if (p.status === 'completed') {
+                modalStatus.textContent = 'Completado';
+                modalStatus.className = 'font-bold text-emerald-500';
+            } else {
+                modalStatus.textContent = 'En Proceso';
+                modalStatus.className = 'font-bold text-amber-500';
+            }
+
+            document.getElementById('modal-date').textContent = p.date || 'Sin fecha';
+            document.getElementById('modal-repo-link').href = p.repoUrl;
+            document.getElementById('modal-demo-link').href = p.demoUrl;
+
+            // Objectives list render
+            const objectivesContainer = document.getElementById('modal-objectives');
+            objectivesContainer.innerHTML = (p.objectives && p.objectives.length > 0)
+                ? p.objectives.map(obj => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-500 mt-1"></i> <span>${obj}</span></li>`).join('')
+                : '<li class="text-slate-400">Objetivos registrados correctamente según requerimiento de módulo.</li>';
+
+            // Evidences list render
+            const evidencesContainer = document.getElementById('modal-evidences');
+            evidencesContainer.innerHTML = (p.evidences && p.evidences.length > 0)
+                ? p.evidences.map(ev => `<li class="flex items-start gap-2"><i class="fa-solid fa-file-code text-indigo-400 mt-1"></i> <span>${ev}</span></li>`).join('')
+                : '<li class="text-slate-400">Evidencia lista y validada por el docente.</li>';
+
+            // Tags render
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = p.tags.map(t => 
+                `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${t}</span>`
+            ).join('');
+
+            openModal('detail-modal');
+        }
+
+        // New Practice Submit Handler
+        function handleNewPracticeSubmit(e) {
+            e.preventDefault();
+
+            const title = document.getElementById('input-title').value.trim();
+            const module = document.getElementById('input-module').value;
+            const status = document.getElementById('input-status').value;
+            const description = document.getElementById('input-desc').value.trim();
+            const objectivesInput = document.getElementById('input-objectives').value.trim();
+            const evidencesInput = document.getElementById('input-evidences').value.trim();
+            const tagsInput = document.getElementById('input-tags').value.trim();
+            const demoUrl = document.getElementById('input-demo').value.trim() || '#';
+            const repoUrl = document.getElementById('input-repo').value.trim() || '#';
+
+            const objectives = objectivesInput ? objectivesInput.split(',').map(o => o.trim()) : ['Práctica completada satisfactoriamente'];
+            const evidences = evidencesInput ? evidencesInput.split(',').map(e => e.trim()) : ['Código en GitHub'];
+            const tags = tagsInput ? tagsInput.split(',').map(t => t.trim()) : ['Web App'];
+
+            const newPractice = {
+                id: 'p_' + Date.now(),
+                title,
+                module,
+                status,
+                description,
+                objectives,
+                evidences,
+                tags,
+                demoUrl,
+                repoUrl,
+                date: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }),
+                image: module === 'construye' 
+                    ? 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600' 
+                    : 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=600'
+            };
+
+            practices.unshift(newPractice);
+            saveState();
+            renderPractices();
+            updateStats();
+            closeModal('add-modal');
+            document.getElementById('add-practice-form').reset();
+            showToast("Nueva práctica registrada con éxito", "success");
+        }
+
+        // Delete Practice Handler
+        function deletePractice(id) {
+            if (confirm("¿Deseas eliminar esta práctica del portafolio?")) {
+                practices = practices.filter(p => p.id !== id);
+                saveState();
+                renderPractices();
+                updateStats();
+                showToast("Práctica eliminada", "info");
+            }
+        }
+
+        // Generic Modal Controllers
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('scale-95');
+                modal.querySelector('div').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Keyboard navigation to close modals on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['detail-modal', 'add-modal', 'edit-profile-modal'].forEach(id => closeModal(id));
+            }
+        });
+
+        // Toast Notification System
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgColor = type === 'success' ? 'bg-emerald-600' : 'bg-slate-900';
+            const icon = type === 'success' ? 'fa-circle-check' : 'fa-circle-info';
+
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-bold pointer-events-auto transform translate-y-2 opacity-0 transition-all duration-300 border border-white/10`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i> <span>${message}</span>`;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
